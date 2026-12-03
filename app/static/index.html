@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172e33">
+  <title>Aster Care · 售后服务工作台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7Z"/><path d="M15 7v3m0 3v2m0 2v2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1m0-15c3-2 6-2 10-1v15c-4-1-7-1-10 1V5Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 10a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/><path d="M10 17h.01m4 2h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-2l2 7M4 12l2 7a7 7 0 0 0 12-2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 8h6m-3 9h.01"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="/" aria-label="Aster Care 首页"><span class="brand-mark">a<span>✦</span></span><span>Aster<span class="brand-light">Care</span><small>AFTER-SALES WORKSPACE</small></span></a>
+      <div class="workspace-label"><span class="workspace-dot"></span> Aster 服务团队 <span class="badge-dark">DEMO</span></div>
+      <p class="nav-label">工作空间</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="workspace" aria-current="page"><svg><use href="#i-message"/></svg>服务工作台<span class="nav-count" id="nav-session-count">0</span></button>
+        <button class="nav-item" data-view="tickets"><svg><use href="#i-ticket"/></svg>工单中心<span class="nav-count" id="nav-ticket-count">0</span></button>
+        <button class="nav-item" data-view="knowledge"><svg><use href="#i-book"/></svg>知识库</button>
+        <button class="nav-item" data-view="evaluation"><svg><use href="#i-flask"/></svg>评测实验室</button>
+      </nav>
+      <div class="sidebar-sessions-head"><span class="nav-label">最近会话</span><button class="icon-button sidebar-icon" id="sidebar-new-session" title="新建会话" aria-label="新建会话"><svg><use href="#i-plus"/></svg></button></div>
+      <div id="session-list" class="session-list"><p class="sidebar-empty">还没有会话</p></div>
+      <div class="sidebar-bottom"><div class="product-tile"><svg><use href="#i-device"/></svg><div>Aster Hub S1<small>智能家居网关 · 模拟产品</small></div></div><div class="sidebar-footer"><span class="avatar-small">AC</span><div>本地演示工作区<small>所有设备与订单均为模拟数据</small></div></div></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong id="breadcrumb-current">服务工作台</strong></div><div class="topbar-right"><span id="connection-state" class="connection"><span></span>正在连接</span><span class="mode-badge" id="mode-badge">本地演示</span><button class="icon-button" id="refresh-button" title="刷新数据" aria-label="刷新数据"><svg><use href="#i-refresh"/></svg></button><span class="user-avatar" aria-label="演示用户">AC</span></div></header>
+      <main>
+        <div id="error-banner" class="banner error-banner" role="alert" hidden></div>
+        <section id="view-workspace" class="view active" aria-labelledby="workspace-title">
+          <div class="page-heading"><div><p class="eyebrow">SERVICE OPERATIONS</p><h1 id="workspace-title">让每一次问题，都有下一步。</h1><p class="page-description">查找可靠答案、诊断设备问题，并把需要跟进的事情交给工单。</p></div><button class="button button-primary" id="new-session"><svg><use href="#i-plus"/></svg>新建会话</button></div>
+          <div class="metrics-row" id="workspace-metrics"><div class="metric"><span>累计服务会话</span><strong id="metric-sessions">—</strong><small>会话记录持久保存</small></div><div class="metric"><span>已完成任务</span><strong id="metric-completed">—</strong><small>基于实际任务记录</small></div><div class="metric"><span>等待人工处理</span><strong id="metric-waiting">—</strong><small>确认后可继续执行</small></div><div class="metric"><span>当前工单</span><strong id="metric-tickets">—</strong><small>查询、跟进与闭环</small></div></div>
+          <div class="workbench">
+            <section class="chat-panel panel" aria-label="售后对话">
+              <div class="panel-heading chat-heading"><div class="agent-heading"><span class="agent-avatar">✦</span><div><h2>Aster 服务助手</h2><p><span class="tiny-dot"></span><span id="agent-status">准备就绪</span></p></div></div><span class="subtle-tag" id="session-tag">新的服务会话</span></div>
+              <div class="context-bar"><label>客户<input id="customer-id" value="C1001" maxlength="50" aria-label="客户编号"></label><label>设备<input id="device-id" value="DEV-1001" maxlength="50" aria-label="设备编号"></label><span class="context-hint">新会话使用此身份</span></div>
+              <div id="chat-messages" class="chat-messages" aria-live="polite" aria-relevant="additions"><div class="chat-welcome"><div class="welcome-orbit">✦</div><p class="eyebrow">YOUR NEXT STEP, MADE CLEAR</p><h2>你好，有什么可以帮你？</h2><p>描述设备的症状，或先选择一个常见问题。<br>我会查看知识库，并在需要时协助创建工单。</p><div id="sample-prompts" class="sample-prompts"></div></div></div>
+              <div id="human-action" class="human-action" hidden></div>
+              <form id="chat-form" class="composer"><label class="sr-only" for="message-input">描述你的售后问题</label><textarea id="message-input" rows="2" maxlength="4000" placeholder="例如：设备升级后一直离线，指示灯闪黄，该怎么办？"></textarea><div class="composer-bottom"><span id="composer-note">Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send-button" class="button button-primary">发送<svg><use href="#i-arrow"/></svg></button></div><details class="debug-options"><summary>演示与检索选项</summary><div class="debug-fields"><label>检索策略<select id="retrieval-mode"><option value="hybrid_rerank">混合检索 + 重排</option><option value="hybrid">混合检索</option><option value="vector">向量检索</option></select></label><label>故障注入<select id="fault-mode"><option value="none">正常执行</option><option value="device_timeout_once">设备查询首次超时</option><option value="ticket_timeout_after_commit">工单提交成功后响应超时</option><option value="pause_after_retrieve">检索后暂停执行</option><option value="tool_unavailable">工具持续不可用</option><option value="llm_unavailable">模型服务不可用</option></select></label></div></details></form>
+            </section>
+            <aside class="inspector" aria-label="任务证据与执行记录"><section class="panel evidence-panel"><div class="panel-heading"><h2><svg><use href="#i-book"/></svg>参考依据</h2><span class="count-pill" id="evidence-count">0</span></div><div id="evidence-list" class="evidence-list"><div class="empty-state compact"><span class="empty-glyph">↗</span><h3>答案有据可查</h3><p>发送问题后，这里会展示检索到的知识与引用。</p></div></div></section><section class="panel trace-panel"><div class="panel-heading"><h2><svg><use href="#i-flask"/></svg>执行轨迹</h2><span class="live-label" id="trace-status">尚未开始</span></div><div id="trace-list" class="trace-list"><div class="empty-state compact"><span class="empty-glyph">⌁</span><h3>每一步都看得见</h3><p>检索、工具调用和恢复过程会记录在这里。</p></div></div></section><div class="inspector-note"><span>✦</span><p>复杂问题不必一次解决。需要时，助手会暂停任务并等待你的确认。</p></div></aside>
+          </div>
+        </section>
+        <section id="view-tickets" class="view" aria-labelledby="tickets-title"><div class="page-heading"><div><p class="eyebrow">FOLLOW THROUGH</p><h1 id="tickets-title">工单中心</h1><p class="page-description">把一次对话，变成有记录、可跟进的服务。</p></div><button class="button button-secondary" id="refresh-tickets"><svg><use href="#i-refresh"/></svg>刷新工单</button></div><div class="panel"><div class="panel-heading"><h2>全部工单</h2><select id="ticket-filter" aria-label="筛选工单状态"><option value="all">全部状态</option><option value="open">待处理</option><option value="in_progress">处理中</option><option value="resolved">已解决</option></select></div><div id="tickets-container"></div></div></section>
+        <section id="view-knowledge" class="view" aria-labelledby="knowledge-title"><div class="page-heading"><div><p class="eyebrow">THE SOURCE OF GOOD ANSWERS</p><h1 id="knowledge-title">服务知识库</h1><p class="page-description">维护产品说明、排障步骤和售后政策；停用内容不参与后续检索。</p></div><button class="button button-primary" id="add-knowledge"><svg><use href="#i-plus"/></svg>添加知识</button></div><div class="knowledge-toolbar"><label class="search-field"><svg><use href="#i-search"/></svg><input id="knowledge-filter" placeholder="搜索标题、内容或分类" aria-label="搜索知识库"></label><span class="secondary-text" id="knowledge-count">正在加载…</span></div><div id="knowledge-list" class="knowledge-grid"></div></section>
+        <section id="view-evaluation" class="view" aria-labelledby="evaluation-title"><div class="page-heading"><div><p class="eyebrow">MEASURE, THEN IMPROVE</p><h1 id="evaluation-title">评测实验室</h1><p class="page-description">使用固定样本比较检索策略，查看真实测试结果与运行边界。</p></div><button class="button button-primary" id="run-evaluation"><svg><use href="#i-flask"/></svg>运行评测</button></div><div class="lab-info"><span>i</span><p>本地演示使用模拟产品资料与固定测试集。离线检索和重排实现会明确标注；这里的结果不代表真实业务效果。</p></div><div class="panel search-lab"><div class="panel-heading"><h2>检索对照</h2><span class="subtle-tag" id="embedding-label">正在读取后端</span></div><form id="search-form"><label class="sr-only" for="search-query">检索测试问题</label><input id="search-query" required maxlength="1000" placeholder="输入同一个问题，对照三种检索策略"><button class="button button-secondary" type="submit" id="search-button"><svg><use href="#i-search"/></svg>比较检索</button></form><div id="search-results" class="comparison-grid"></div></div><div class="panel report-panel"><div class="panel-heading"><h2>最新评测报告</h2><span id="report-time" class="secondary-text">尚未运行</span></div><div id="evaluation-report"><div class="empty-state"><span class="empty-glyph">◎</span><h3>用结果回答“有没有变好”</h3><p>运行评测后，这里会展示检索指标和可靠性测试结果。</p></div></div></div></section>
+      </main>
+      <footer class="main-footer"><span>Aster Care <span class="footer-divider">/</span> Built for a clear next step.</span><span id="app-version">本地演示项目</span></footer>
+    </div>
+  </div>
+  <dialog id="knowledge-dialog"><form id="knowledge-form"><div class="dialog-heading"><div><p class="eyebrow">KNOWLEDGE EDITOR</p><h2 id="knowledge-dialog-title">添加知识</h2></div><button class="icon-button" type="button" id="close-knowledge" aria-label="关闭">×</button></div><input id="knowledge-doc-id" type="hidden"><label>标题<input id="knowledge-title-input" required minlength="2" maxlength="120" placeholder="例如：升级后设备离线的处理步骤"></label><label>分类<input id="knowledge-category-input" required maxlength="50" placeholder="例如：网络排障"></label><label>正文<textarea id="knowledge-text-input" required rows="12" minlength="5" maxlength="12000" placeholder="写明适用条件、操作步骤和注意事项。"></textarea></label><p id="knowledge-form-error" class="form-error" role="alert"></p><div class="dialog-actions"><button class="button button-secondary" type="button" id="cancel-knowledge">取消</button><button class="button button-primary" type="submit" id="save-knowledge">保存并更新检索</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

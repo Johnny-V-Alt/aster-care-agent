@@ -1,0 +1,17 @@
+services:
+  aftercare:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      CARE_DATA_DIR: /app/runtime
+      CARE_MODE: ${CARE_MODE:-demo}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+    volumes:
+      - ./runtime:/app/runtime
+    restart: unless-stopped

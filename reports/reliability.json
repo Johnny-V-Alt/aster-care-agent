@@ -1,0 +1,393 @@
+{
+  "generated_at": "2026-12-03T09:29:57.396536+00:00",
+  "passed": 52,
+  "total": 52,
+  "scope": "49项业务/API、边界、检索与模型适配协议测试，以及3项真实OS进程终止与恢复检查；模型协议测试使用模拟响应。",
+  "historical": true,
+  "report_kind": "shipped_validation_snapshot",
+  "notice": "随交付版本保存的历史验证快照。点击网页检索评测不会重跑这些检查；通过数量不代表真实线上任务成功率。",
+  "sources": {
+    "pytest": {
+      "file": "pytest.xml",
+      "passed": 49,
+      "total": 49
+    },
+    "process": {
+      "file": "process_recovery.json",
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "excluded_from_total": [
+    "浏览器11项检查（另见ui-smoke.json）",
+    "71条检索问题的质量指标（另见retrieval-evaluation.json）",
+    "真实外部模型供应商在线调用",
+    "Docker镜像构建与容器运行"
+  ],
+  "cases": [
+    {
+      "name": "pytest::tests.test_business_flows.test_health_and_openapi_expose_actual_runtime",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1167.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_known_question_returns_answer_with_valid_knowledge_citations",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 428.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_unknown_question_does_not_invent_product_capability",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 362.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_replayed_submission_reuses_run_and_user_message",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 457.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_idempotency_key_cannot_be_reused_for_changed_payload",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 399.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_ticket_waits_for_explicit_approval_then_is_created_once",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 671.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_rejected_approval_never_creates_ticket",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 593.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_ticket_timeout_after_commit_does_not_duplicate_side_effect",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 759.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_transient_device_failure_can_finish_without_manual_ticket",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 532.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_missing_device_requires_valid_customer_owned_identifier",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 599.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_customer_cannot_open_session_with_another_customers_device",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 140.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_persistent_tool_outage_can_resume_when_fault_is_removed",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 671.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_multiturn_keeps_device_when_followup_omits_it",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 759.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_ticket_status_and_note_updates_are_read_back",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 533.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_unpublished_document_is_removed_from_new_searches",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 346.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_terminal_sse_replays_durable_events_and_closes",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 372.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_invalid_message_parameters_rejected_before_execution[patch0]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 150.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_invalid_message_parameters_rejected_before_execution[patch1]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 152.0
+    },
+    {
+      "name": "pytest::tests.test_business_flows.test_invalid_message_parameters_rejected_before_execution[patch2]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 150.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_explicit_device_change_survives_followup",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 830.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_ticket_cannot_reference_foreign_device_even_without_diagnostic_intent",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 309.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_restoring_injected_service_keeps_original_request_identity",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 756.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_hazardous_fault_does_not_mix_ordinary_reboot_instructions",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 432.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_network_diagnosis_does_not_output_unrelated_warranty_policy",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 372.0
+    },
+    {
+      "name": "pytest::tests.test_edge_cases.test_llm_cannot_generate_past_insufficient_evidence_gate",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 363.0
+    },
+    {
+      "name": "pytest::tests.test_restart.test_waiting_checkpoint_resumes_in_new_application_instance",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 787.0
+    },
+    {
+      "name": "pytest::tests.test_restart.test_retrieval_pause_can_continue_after_app_restart",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 665.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_local_retrieval_active_filter_and_reindex_isolation",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 8.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_two_retrievers_do_not_share_corpus_or_remote_cache",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 14.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_remote_embedding_protocol_and_success_metadata",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 6.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_invalid_remote_embedding_shape_falls_back[data0-1]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 4.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_invalid_remote_embedding_shape_falls_back[data1-1]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 4.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_invalid_remote_embedding_shape_falls_back[data2-2]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 4.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_invalid_remote_embedding_shape_falls_back[data3-1]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 4.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_remote_query_failure_is_visible_on_each_returned_hit",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 5.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_remote_query_dimension_change_falls_back",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 5.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_sends_forced_tool_and_bounded_history",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes0]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes1]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes2]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes3]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes4]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes5]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes6]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_invalid_or_extra_arguments[changes7]",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_plan_rejects_wrong_tool_name",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_unconfigured_plan_never_sends_http",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_compose_streams_real_deltas_and_preserves_cited_context",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "pytest::tests.test_retrieval_provider.test_compose_empty_stream_raises_instead_of_inventing_answer",
+      "passed": true,
+      "detail": "业务/API、检索或模型适配协议自动检查；仅验证测试列明的本地行为。",
+      "source": "pytest.xml",
+      "elapsed_ms": 1.0
+    },
+    {
+      "name": "process::waiting_human_process_restart",
+      "passed": true,
+      "detail": "等待人工确认时终止进程；新进程读取同一检查点，批准后完成且仅一张工单。",
+      "source": "process_recovery.json",
+      "elapsed_ms": 26752.13
+    },
+    {
+      "name": "process::retrieval_pause_process_restart",
+      "passed": true,
+      "detail": "检索后暂停，终止并重建进程后继续，保留证据并完成回答。",
+      "source": "process_recovery.json",
+      "elapsed_ms": 26610.08
+    },
+    {
+      "name": "process::crash_after_ticket_commit_before_checkpoint",
+      "passed": true,
+      "detail": "在真实工单提交后、工作流节点返回前终止进程；新进程重放节点时命中同一工单，未重复写入。",
+      "source": "process_recovery.json",
+      "elapsed_ms": 26370.65
+    }
+  ]
+}

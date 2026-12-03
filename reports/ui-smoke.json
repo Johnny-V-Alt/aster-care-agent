@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-03T09:31:43.154Z",
+  "base_url": "http://127.0.0.1:8767",
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "initial_render",
+      "passed": true,
+      "detail": "Connected to actual backend; metrics loaded without an error banner."
+    },
+    {
+      "name": "conversation_and_evidence",
+      "passed": true,
+      "detail": "A real run completed, rendered its answer, citations and persisted execution trace."
+    },
+    {
+      "name": "human_rejection",
+      "passed": true,
+      "detail": "Rejecting the proposed ticket resumed the task without creating a ticket."
+    },
+    {
+      "name": "human_approval",
+      "passed": true,
+      "detail": "Approval resumed the checkpoint and created exactly one persisted ticket."
+    },
+    {
+      "name": "ticket_status",
+      "passed": true,
+      "detail": "The ticket page persisted a resolved status and follow-up note."
+    },
+    {
+      "name": "knowledge_lifecycle",
+      "passed": true,
+      "detail": "Created a knowledge item through the editor and disabled it through the list."
+    },
+    {
+      "name": "retrieval_comparison",
+      "passed": true,
+      "detail": "All three strategies returned actual backend results with latency and document scores."
+    },
+    {
+      "name": "evaluation_report",
+      "passed": true,
+      "detail": "The evaluation button ran the real fixed-query benchmark and rendered all three strategies."
+    },
+    {
+      "name": "reload_persistence",
+      "passed": true,
+      "detail": "Reloading restored the selected conversation, messages and saved run."
+    },
+    {
+      "name": "responsive_layout",
+      "passed": true,
+      "detail": "390px mobile workspace and knowledge pages have no horizontal overflow."
+    },
+    {
+      "name": "javascript_errors",
+      "passed": true,
+      "detail": "No uncaught browser JavaScript errors during the complete flow."
+    }
+  ],
+  "browser_errors": []
+}

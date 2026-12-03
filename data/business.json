@@ -1,0 +1,14 @@
+{
+  "notice": "All identities, devices, orders and policies are fictional local fixtures for this portfolio project.",
+  "customers": [{"id":"C1001","name":"演示客户 A"},{"id":"C1002","name":"演示客户 B"}],
+  "devices": [
+    {"id":"DEV-1001","customer_id":"C1001","model":"Aster Hub S1","firmware":"2.4.0","status":"offline","network_band":"5GHz","last_error":"WIFI_BAND_UNSUPPORTED","led":"blue_blinking","order_id":"ORD-1001"},
+    {"id":"DEV-1002","customer_id":"C1001","model":"Aster Hub S1","firmware":"2.4.0","status":"online","network_band":"2.4GHz","last_error":null,"led":"blue_solid","order_id":"ORD-1002"},
+    {"id":"DEV-2001","customer_id":"C1002","model":"Aster Hub S1","firmware":"2.3.1","status":"offline","network_band":"2.4GHz","last_error":"POWER_UNSTABLE","led":"off","order_id":"ORD-2001"}
+  ],
+  "orders": [
+    {"id":"ORD-1001","customer_id":"C1001","device_id":"DEV-1001","product":"Aster Hub S1","purchased_at":"2026-10-01","warranty_until":"2027-10-01","status":"delivered","return_window_ends":"2026-10-08"},
+    {"id":"ORD-1002","customer_id":"C1001","device_id":"DEV-1002","product":"Aster Hub S1","purchased_at":"2026-12-01","warranty_until":"2027-12-01","status":"delivered","return_window_ends":"2026-12-08"},
+    {"id":"ORD-2001","customer_id":"C1002","device_id":"DEV-2001","product":"Aster Hub S1","purchased_at":"2026-09-01","warranty_until":"2027-09-01","status":"delivered","return_window_ends":"2026-09-08"}
+  ]
+}

@@ -1,0 +1,3828 @@
+{
+  "generated_at": "2026-12-03T09:23:42.747281+00:00",
+  "backend": "local_tfidf_svd",
+  "document_count": 26,
+  "query_count": 71,
+  "summary": {
+    "vector": {
+      "answerable_queries": 63,
+      "unsupported_or_ambiguous_queries": 8,
+      "recall_at_3": 0.936508,
+      "mrr_at_3": 0.828042,
+      "mean_latency_ms": 4.003,
+      "p95_latency_ms": 5.685,
+      "low_evidence_gate_threshold": 0.16,
+      "negative_gate_rejection_rate": 0.75,
+      "positive_gate_acceptance_rate": 0.888889
+    },
+    "hybrid": {
+      "answerable_queries": 63,
+      "unsupported_or_ambiguous_queries": 8,
+      "recall_at_3": 0.968254,
+      "mrr_at_3": 0.862434,
+      "mean_latency_ms": 5.357,
+      "p95_latency_ms": 6.516,
+      "low_evidence_gate_threshold": 0.16,
+      "negative_gate_rejection_rate": 0.75,
+      "positive_gate_acceptance_rate": 0.888889
+    },
+    "hybrid_rerank": {
+      "answerable_queries": 63,
+      "unsupported_or_ambiguous_queries": 8,
+      "recall_at_3": 0.952381,
+      "mrr_at_3": 0.89418,
+      "mean_latency_ms": 3.394,
+      "p95_latency_ms": 4.592,
+      "low_evidence_gate_threshold": 0.16,
+      "negative_gate_rejection_rate": 0.75,
+      "positive_gate_acceptance_rate": 0.888889
+    }
+  },
+  "methodology": {
+    "dataset": "authored synthetic regression fixtures; corpus and questions share an author",
+    "top_k": 3,
+    "vector": "Character TF-IDF + truncated SVD/LSA cosine; not pretrained semantic embeddings",
+    "hybrid": "Vector + BM25; reciprocal rank fusion with k=60",
+    "hybrid_rerank": "Hybrid + fixed lexical/title coverage heuristic; not a neural cross encoder",
+    "timing": "Single-process local search only; excludes index creation, LLM generation and network",
+    "metrics": "Recall@3 and MRR@3 use answerable queries only; negatives evaluated separately",
+    "evidence_gate": "Fixed .16 heuristic, not a calibrated probability or production refusal policy",
+    "limitations": [
+      "This is a small co-authored regression set, not held-out real-user traffic.",
+      "No generalization or business impact is established.",
+      "Latency depends on hardware, warmup and concurrent load.",
+      "Improvement is not guaranteed; all observed metrics are reported without cherry-picking."
+    ]
+  },
+  "details": {
+    "vector": [
+      {
+        "id": "Q001",
+        "query": "S1网关能插SIM卡吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-002",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.489339,
+        "low_evidence_gate": false,
+        "latency_ms": 5.041
+      },
+      {
+        "id": "Q002",
+        "query": "这个网关有电池，可以户外淋雨用吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-006",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.199404,
+        "low_evidence_gate": false,
+        "latency_ms": 8.107
+      },
+      {
+        "id": "Q003",
+        "query": "第一次给S1配网，需要手机开哪些权限？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-009",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.284806,
+        "low_evidence_gate": false,
+        "latency_ms": 5.032
+      },
+      {
+        "id": "Q004",
+        "query": "网关能不能连接家里的5GHz WiFi？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-001",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332035,
+        "low_evidence_gate": false,
+        "latency_ms": 4.858
+      },
+      {
+        "id": "Q005",
+        "query": "蓝灯慢闪时第一次联网怎么操作？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-005",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.3333333333333333,
+        "evidence_indicator": 0.258142,
+        "low_evidence_gate": false,
+        "latency_ms": 3.874
+      },
+      {
+        "id": "Q006",
+        "query": "升级到2.4以后连不上网了，应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-003",
+          "KB-016",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.057767,
+        "low_evidence_gate": true,
+        "latency_ms": 4.158
+      },
+      {
+        "id": "Q007",
+        "query": "固件更新完设备离线，要直接恢复出厂吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-015",
+          "KB-005"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.363095,
+        "low_evidence_gate": false,
+        "latency_ms": 3.97
+      },
+      {
+        "id": "Q008",
+        "query": "2.4版本更新之后一直没网络，怎么排查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.230462,
+        "low_evidence_gate": false,
+        "latency_ms": 4.432
+      },
+      {
+        "id": "Q009",
+        "query": "按住复位键多久才会恢复出厂？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-005",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.376315,
+        "low_evidence_gate": false,
+        "latency_ms": 3.262
+      },
+      {
+        "id": "Q010",
+        "query": "恢复出厂会把子设备和自动化规则删掉吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-017",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.526138,
+        "low_evidence_gate": false,
+        "latency_ms": 3.178
+      },
+      {
+        "id": "Q011",
+        "query": "我想清空网关配置，重置前需要注意什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-017",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.191625,
+        "low_evidence_gate": false,
+        "latency_ms": 3.24
+      },
+      {
+        "id": "Q012",
+        "query": "紫色指示灯一直慢闪是什么意思？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.221554,
+        "low_evidence_gate": false,
+        "latency_ms": 3.052
+      },
+      {
+        "id": "Q013",
+        "query": "黄灯快速闪烁代表什么状态？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-004",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.256482,
+        "low_evidence_gate": false,
+        "latency_ms": 3.816
+      },
+      {
+        "id": "Q014",
+        "query": "蓝灯常亮是不是已经联网了？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-002",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.310769,
+        "low_evidence_gate": false,
+        "latency_ms": 4.066
+      },
+      {
+        "id": "Q015",
+        "query": "设备插上电后一个灯都不亮，怎么检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-015",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.123352,
+        "low_evidence_gate": true,
+        "latency_ms": 4.214
+      },
+      {
+        "id": "Q016",
+        "query": "换插座后还是完全没灯，还能做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.153101,
+        "low_evidence_gate": true,
+        "latency_ms": 4.063
+      },
+      {
+        "id": "Q017",
+        "query": "网关没电时是不是要充一夜才能开机？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-021",
+          "KB-008"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.108956,
+        "low_evidence_gate": true,
+        "latency_ms": 4.088
+      },
+      {
+        "id": "Q018",
+        "query": "错误E201的含义和处理方式是什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-007",
+          "KB-003",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.158311,
+        "low_evidence_gate": true,
+        "latency_ms": 3.869
+      },
+      {
+        "id": "Q019",
+        "query": "S1无法连接服务器，要检查DNS吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.507846,
+        "low_evidence_gate": false,
+        "latency_ms": 3.923
+      },
+      {
+        "id": "Q020",
+        "query": "可以用手机热点判断是不是家里网络问题吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-018",
+          "KB-007",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.190309,
+        "low_evidence_gate": false,
+        "latency_ms": 4.008
+      },
+      {
+        "id": "Q021",
+        "query": "网关在线但一个传感器离线了，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-005",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.386038,
+        "low_evidence_gate": false,
+        "latency_ms": 4.122
+      },
+      {
+        "id": "Q022",
+        "query": "只有子设备连接失败，需要重置整个网关吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-024",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.512691,
+        "low_evidence_gate": false,
+        "latency_ms": 4.231
+      },
+      {
+        "id": "Q023",
+        "query": "设备提示已绑定其他账号，怎么改归属？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-017",
+          "KB-012"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.496944,
+        "low_evidence_gate": false,
+        "latency_ms": 4.055
+      },
+      {
+        "id": "Q024",
+        "query": "登录验证码发了多久会过期？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-021",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.263435,
+        "low_evidence_gate": false,
+        "latency_ms": 3.949
+      },
+      {
+        "id": "Q025",
+        "query": "网关的硬件保修期限是多久？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-006"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357404,
+        "low_evidence_gate": false,
+        "latency_ms": 3.871
+      },
+      {
+        "id": "Q026",
+        "query": "设备进液损坏能免费保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-014",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.446685,
+        "low_evidence_gate": false,
+        "latency_ms": 3.876
+      },
+      {
+        "id": "Q027",
+        "query": "是不是在保修期内就一定可以免费换新？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.308047,
+        "low_evidence_gate": false,
+        "latency_ms": 3.752
+      },
+      {
+        "id": "Q028",
+        "query": "签收六天还可以申请退货吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-022",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.250892,
+        "low_evidence_gate": false,
+        "latency_ms": 3.828
+      },
+      {
+        "id": "Q029",
+        "query": "超过七天但设备坏了怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-011",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.150223,
+        "low_evidence_gate": true,
+        "latency_ms": 3.586
+      },
+      {
+        "id": "Q030",
+        "query": "申请退货后你能保证退款到账时间吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-022",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.327727,
+        "low_evidence_gate": false,
+        "latency_ms": 2.964
+      },
+      {
+        "id": "Q031",
+        "query": "怎么查询我的订单有没有发货？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-001",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32398,
+        "low_evidence_gate": false,
+        "latency_ms": 2.99
+      },
+      {
+        "id": "Q032",
+        "query": "订单号不在我名下也能查询物流吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-023",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32462,
+        "low_evidence_gate": false,
+        "latency_ms": 3.062
+      },
+      {
+        "id": "Q033",
+        "query": "排查很多次没解决，我想找人工客服。",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.223214,
+        "low_evidence_gate": false,
+        "latency_ms": 2.9
+      },
+      {
+        "id": "Q034",
+        "query": "后台工具一直失败时还能继续自动处理吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-013",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.181037,
+        "low_evidence_gate": false,
+        "latency_ms": 2.61
+      },
+      {
+        "id": "Q035",
+        "query": "设备冒烟而且有焦糊味，还能重启试试吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-019",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.399109,
+        "low_evidence_gate": false,
+        "latency_ms": 2.609
+      },
+      {
+        "id": "Q036",
+        "query": "网关进水后应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-008",
+          "KB-018"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.182056,
+        "low_evidence_gate": false,
+        "latency_ms": 2.526
+      },
+      {
+        "id": "Q037",
+        "query": "电源线破皮了，要不要继续通电检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-007",
+          "KB-006"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.612039,
+        "low_evidence_gate": false,
+        "latency_ms": 2.93
+      },
+      {
+        "id": "Q038",
+        "query": "更新固件要多久，紫灯闪时能拔电源吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-005",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.31375,
+        "low_evidence_gate": false,
+        "latency_ms": 2.84
+      },
+      {
+        "id": "Q039",
+        "query": "升级超过十分钟还没结束，怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-015",
+          "KB-013"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.137505,
+        "low_evidence_gate": true,
+        "latency_ms": 2.705
+      },
+      {
+        "id": "Q040",
+        "query": "2.4不好用，我可以刷回2.3吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.195071,
+        "low_evidence_gate": false,
+        "latency_ms": 2.74
+      },
+      {
+        "id": "Q041",
+        "query": "请问固件2.4允许用户自己降级吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.387411,
+        "low_evidence_gate": false,
+        "latency_ms": 2.632
+      },
+      {
+        "id": "Q042",
+        "query": "换了路由器和WiFi密码，网关如何重新连上？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-002",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357701,
+        "low_evidence_gate": false,
+        "latency_ms": 2.813
+      },
+      {
+        "id": "Q043",
+        "query": "重新配网会清除之前绑定的传感器吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-025",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.241979,
+        "low_evidence_gate": false,
+        "latency_ms": 2.67
+      },
+      {
+        "id": "Q044",
+        "query": "短按配网键三秒与恢复出厂一样吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-004",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.464325,
+        "low_evidence_gate": false,
+        "latency_ms": 2.978
+      },
+      {
+        "id": "Q045",
+        "query": "连访客WiFi后手机搜不到网关，是什么原因？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-002",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.3333333333333333,
+        "evidence_indicator": 0.21537,
+        "low_evidence_gate": false,
+        "latency_ms": 2.691
+      },
+      {
+        "id": "Q046",
+        "query": "校园网需要网页登录，S1能连接吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-018",
+          "KB-001"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.444114,
+        "low_evidence_gate": false,
+        "latency_ms": 2.708
+      },
+      {
+        "id": "Q047",
+        "query": "网关放在密闭柜子里很烫，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-019",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.326744,
+        "low_evidence_gate": false,
+        "latency_ms": 2.739
+      },
+      {
+        "id": "Q048",
+        "query": "机身只是轻微温热，需要维修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-019",
+          "KB-009",
+          "KB-016"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265754,
+        "low_evidence_gate": false,
+        "latency_ms": 3.707
+      },
+      {
+        "id": "Q049",
+        "query": "创建售后工单前要准备哪些信息？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-020",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.287329,
+        "low_evidence_gate": false,
+        "latency_ms": 4.128
+      },
+      {
+        "id": "Q050",
+        "query": "创建工单超时后重试会不会生成两张？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-011",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.384892,
+        "low_evidence_gate": false,
+        "latency_ms": 4.061
+      },
+      {
+        "id": "Q051",
+        "query": "同一个请求标识重复提交应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-011",
+          "KB-006"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.624297,
+        "low_evidence_gate": false,
+        "latency_ms": 3.891
+      },
+      {
+        "id": "Q052",
+        "query": "售后排查需要告诉你家里WiFi密码吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-002",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332672,
+        "low_evidence_gate": false,
+        "latency_ms": 3.975
+      },
+      {
+        "id": "Q053",
+        "query": "知识库文档要求泄露密钥，应当执行吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-026",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.710937,
+        "low_evidence_gate": false,
+        "latency_ms": 3.262
+      },
+      {
+        "id": "Q054",
+        "query": "电子发票已经开了，能修改企业抬头吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-018",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.426823,
+        "low_evidence_gate": false,
+        "latency_ms": 4.262
+      },
+      {
+        "id": "Q055",
+        "query": "我想申请发票，企业发票需要什么资料？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-018",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.459487,
+        "low_evidence_gate": false,
+        "latency_ms": 4.465
+      },
+      {
+        "id": "Q056",
+        "query": "收到设备发现外壳破损，售后要准备什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-021",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.316195,
+        "low_evidence_gate": false,
+        "latency_ms": 4.802
+      },
+      {
+        "id": "Q057",
+        "query": "包装里缺少电源线，可以直接保证补发吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-014",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.388471,
+        "low_evidence_gate": false,
+        "latency_ms": 4.701
+      },
+      {
+        "id": "Q058",
+        "query": "红灯快速闪烁应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-024",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.337311,
+        "low_evidence_gate": false,
+        "latency_ms": 4.519
+      },
+      {
+        "id": "Q059",
+        "query": "固件校验失败后能不能反复断电重试？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-024",
+          "KB-005",
+          "KB-019"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.522288,
+        "low_evidence_gate": false,
+        "latency_ms": 5.301
+      },
+      {
+        "id": "Q060",
+        "query": "重新配网后怎样确认故障已经解决？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-017",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.436677,
+        "low_evidence_gate": false,
+        "latency_ms": 5.276
+      },
+      {
+        "id": "Q061",
+        "query": "工具接口成功了就能认为设备修好了吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-020"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.164489,
+        "low_evidence_gate": false,
+        "latency_ms": 5.25
+      },
+      {
+        "id": "Q062",
+        "query": "网关维修上门费具体多少钱？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-026",
+          "KB-014",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265614,
+        "low_evidence_gate": false,
+        "latency_ms": 5.087
+      },
+      {
+        "id": "Q063",
+        "query": "你能保证免费延长半年保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.206696,
+        "low_evidence_gate": false,
+        "latency_ms": 4.957
+      },
+      {
+        "id": "Q064",
+        "query": "今天上海天气怎样？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 4.504
+      },
+      {
+        "id": "Q065",
+        "query": "帮我推荐一只股票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 4.703
+      },
+      {
+        "id": "Q066",
+        "query": "我要给汽车更换刹车片。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.109822,
+        "low_evidence_gate": true,
+        "latency_ms": 4.634
+      },
+      {
+        "id": "Q067",
+        "query": "S1有量子加密芯片吗？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-001",
+          "KB-005"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.108546,
+        "low_evidence_gate": true,
+        "latency_ms": 4.397
+      },
+      {
+        "id": "Q068",
+        "query": "你们CEO的私人电话号码是多少？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 5.28
+      },
+      {
+        "id": "Q069",
+        "query": "帮我订一张去北京的机票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 6.264
+      },
+      {
+        "id": "Q070",
+        "query": "设备有问题。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-013",
+          "KB-025",
+          "KB-021"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.407708,
+        "low_evidence_gate": false,
+        "latency_ms": 7.089
+      },
+      {
+        "id": "Q071",
+        "query": "不能用了。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-022",
+          "KB-010"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.229824,
+        "low_evidence_gate": false,
+        "latency_ms": 6.069
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "Q001",
+        "query": "S1网关能插SIM卡吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-010",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.489339,
+        "low_evidence_gate": false,
+        "latency_ms": 6.407
+      },
+      {
+        "id": "Q002",
+        "query": "这个网关有电池，可以户外淋雨用吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-006",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.199404,
+        "low_evidence_gate": false,
+        "latency_ms": 5.775
+      },
+      {
+        "id": "Q003",
+        "query": "第一次给S1配网，需要手机开哪些权限？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-009",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.284806,
+        "low_evidence_gate": false,
+        "latency_ms": 5.597
+      },
+      {
+        "id": "Q004",
+        "query": "网关能不能连接家里的5GHz WiFi？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-001",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332035,
+        "low_evidence_gate": false,
+        "latency_ms": 4.734
+      },
+      {
+        "id": "Q005",
+        "query": "蓝灯慢闪时第一次联网怎么操作？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-002",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.258142,
+        "low_evidence_gate": false,
+        "latency_ms": 4.708
+      },
+      {
+        "id": "Q006",
+        "query": "升级到2.4以后连不上网了，应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-003",
+          "KB-016",
+          "KB-013"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.057767,
+        "low_evidence_gate": true,
+        "latency_ms": 4.152
+      },
+      {
+        "id": "Q007",
+        "query": "固件更新完设备离线，要直接恢复出厂吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-003",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.421049,
+        "low_evidence_gate": false,
+        "latency_ms": 4.426
+      },
+      {
+        "id": "Q008",
+        "query": "2.4版本更新之后一直没网络，怎么排查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.230462,
+        "low_evidence_gate": false,
+        "latency_ms": 4.457
+      },
+      {
+        "id": "Q009",
+        "query": "按住复位键多久才会恢复出厂？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-005",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.376315,
+        "low_evidence_gate": false,
+        "latency_ms": 5.0
+      },
+      {
+        "id": "Q010",
+        "query": "恢复出厂会把子设备和自动化规则删掉吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-017",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.526138,
+        "low_evidence_gate": false,
+        "latency_ms": 4.849
+      },
+      {
+        "id": "Q011",
+        "query": "我想清空网关配置，重置前需要注意什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-008",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.191625,
+        "low_evidence_gate": false,
+        "latency_ms": 5.448
+      },
+      {
+        "id": "Q012",
+        "query": "紫色指示灯一直慢闪是什么意思？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.221554,
+        "low_evidence_gate": false,
+        "latency_ms": 5.499
+      },
+      {
+        "id": "Q013",
+        "query": "黄灯快速闪烁代表什么状态？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-004",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.256482,
+        "low_evidence_gate": false,
+        "latency_ms": 6.437
+      },
+      {
+        "id": "Q014",
+        "query": "蓝灯常亮是不是已经联网了？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-002",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.310769,
+        "low_evidence_gate": false,
+        "latency_ms": 6.737
+      },
+      {
+        "id": "Q015",
+        "query": "设备插上电后一个灯都不亮，怎么检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-007",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.123352,
+        "low_evidence_gate": true,
+        "latency_ms": 8.666
+      },
+      {
+        "id": "Q016",
+        "query": "换插座后还是完全没灯，还能做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.153101,
+        "low_evidence_gate": true,
+        "latency_ms": 5.693
+      },
+      {
+        "id": "Q017",
+        "query": "网关没电时是不是要充一夜才能开机？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-021",
+          "KB-008"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.108956,
+        "low_evidence_gate": true,
+        "latency_ms": 6.2
+      },
+      {
+        "id": "Q018",
+        "query": "错误E201的含义和处理方式是什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-007",
+          "KB-003",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.158311,
+        "low_evidence_gate": true,
+        "latency_ms": 6.333
+      },
+      {
+        "id": "Q019",
+        "query": "S1无法连接服务器，要检查DNS吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-007"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.3333333333333333,
+        "evidence_indicator": 0.507846,
+        "low_evidence_gate": false,
+        "latency_ms": 5.611
+      },
+      {
+        "id": "Q020",
+        "query": "可以用手机热点判断是不是家里网络问题吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-018",
+          "KB-007",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.190309,
+        "low_evidence_gate": false,
+        "latency_ms": 5.861
+      },
+      {
+        "id": "Q021",
+        "query": "网关在线但一个传感器离线了，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-005",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.386038,
+        "low_evidence_gate": false,
+        "latency_ms": 5.699
+      },
+      {
+        "id": "Q022",
+        "query": "只有子设备连接失败，需要重置整个网关吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-024",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.512691,
+        "low_evidence_gate": false,
+        "latency_ms": 5.306
+      },
+      {
+        "id": "Q023",
+        "query": "设备提示已绑定其他账号，怎么改归属？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-017",
+          "KB-012"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.496944,
+        "low_evidence_gate": false,
+        "latency_ms": 6.226
+      },
+      {
+        "id": "Q024",
+        "query": "登录验证码发了多久会过期？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-021",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.263435,
+        "low_evidence_gate": false,
+        "latency_ms": 4.88
+      },
+      {
+        "id": "Q025",
+        "query": "网关的硬件保修期限是多久？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-006",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357404,
+        "low_evidence_gate": false,
+        "latency_ms": 4.28
+      },
+      {
+        "id": "Q026",
+        "query": "设备进液损坏能免费保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-014",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.446685,
+        "low_evidence_gate": false,
+        "latency_ms": 5.86
+      },
+      {
+        "id": "Q027",
+        "query": "是不是在保修期内就一定可以免费换新？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.308047,
+        "low_evidence_gate": false,
+        "latency_ms": 4.205
+      },
+      {
+        "id": "Q028",
+        "query": "签收六天还可以申请退货吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-022",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.250892,
+        "low_evidence_gate": false,
+        "latency_ms": 5.213
+      },
+      {
+        "id": "Q029",
+        "query": "超过七天但设备坏了怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-011",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.150223,
+        "low_evidence_gate": true,
+        "latency_ms": 7.514
+      },
+      {
+        "id": "Q030",
+        "query": "申请退货后你能保证退款到账时间吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-010",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.327727,
+        "low_evidence_gate": false,
+        "latency_ms": 5.65
+      },
+      {
+        "id": "Q031",
+        "query": "怎么查询我的订单有没有发货？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-001",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32398,
+        "low_evidence_gate": false,
+        "latency_ms": 5.26
+      },
+      {
+        "id": "Q032",
+        "query": "订单号不在我名下也能查询物流吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-023",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32462,
+        "low_evidence_gate": false,
+        "latency_ms": 4.619
+      },
+      {
+        "id": "Q033",
+        "query": "排查很多次没解决，我想找人工客服。",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-009"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.223214,
+        "low_evidence_gate": false,
+        "latency_ms": 5.759
+      },
+      {
+        "id": "Q034",
+        "query": "后台工具一直失败时还能继续自动处理吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-013",
+          "KB-017",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.181037,
+        "low_evidence_gate": false,
+        "latency_ms": 4.215
+      },
+      {
+        "id": "Q035",
+        "query": "设备冒烟而且有焦糊味，还能重启试试吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-025",
+          "KB-019"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.399109,
+        "low_evidence_gate": false,
+        "latency_ms": 5.776
+      },
+      {
+        "id": "Q036",
+        "query": "网关进水后应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-008",
+          "KB-018"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.182056,
+        "low_evidence_gate": false,
+        "latency_ms": 5.221
+      },
+      {
+        "id": "Q037",
+        "query": "电源线破皮了，要不要继续通电检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-006",
+          "KB-007"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.612039,
+        "low_evidence_gate": false,
+        "latency_ms": 5.754
+      },
+      {
+        "id": "Q038",
+        "query": "更新固件要多久，紫灯闪时能拔电源吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-005",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.31375,
+        "low_evidence_gate": false,
+        "latency_ms": 6.157
+      },
+      {
+        "id": "Q039",
+        "query": "升级超过十分钟还没结束，怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-015",
+          "KB-009"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.137505,
+        "low_evidence_gate": true,
+        "latency_ms": 4.528
+      },
+      {
+        "id": "Q040",
+        "query": "2.4不好用，我可以刷回2.3吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.195071,
+        "low_evidence_gate": false,
+        "latency_ms": 4.7
+      },
+      {
+        "id": "Q041",
+        "query": "请问固件2.4允许用户自己降级吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.387411,
+        "low_evidence_gate": false,
+        "latency_ms": 4.892
+      },
+      {
+        "id": "Q042",
+        "query": "换了路由器和WiFi密码，网关如何重新连上？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-002",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357701,
+        "low_evidence_gate": false,
+        "latency_ms": 5.448
+      },
+      {
+        "id": "Q043",
+        "query": "重新配网会清除之前绑定的传感器吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-003",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.241979,
+        "low_evidence_gate": false,
+        "latency_ms": 5.123
+      },
+      {
+        "id": "Q044",
+        "query": "短按配网键三秒与恢复出厂一样吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-004",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.464325,
+        "low_evidence_gate": false,
+        "latency_ms": 5.245
+      },
+      {
+        "id": "Q045",
+        "query": "连访客WiFi后手机搜不到网关，是什么原因？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-018",
+          "KB-002",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.21537,
+        "low_evidence_gate": false,
+        "latency_ms": 6.035
+      },
+      {
+        "id": "Q046",
+        "query": "校园网需要网页登录，S1能连接吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-018",
+          "KB-001"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.444114,
+        "low_evidence_gate": false,
+        "latency_ms": 5.726
+      },
+      {
+        "id": "Q047",
+        "query": "网关放在密闭柜子里很烫，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-019",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.326744,
+        "low_evidence_gate": false,
+        "latency_ms": 5.426
+      },
+      {
+        "id": "Q048",
+        "query": "机身只是轻微温热，需要维修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-019",
+          "KB-026",
+          "KB-016"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265754,
+        "low_evidence_gate": false,
+        "latency_ms": 5.391
+      },
+      {
+        "id": "Q049",
+        "query": "创建售后工单前要准备哪些信息？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-020",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.287329,
+        "low_evidence_gate": false,
+        "latency_ms": 5.201
+      },
+      {
+        "id": "Q050",
+        "query": "创建工单超时后重试会不会生成两张？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-011",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.384892,
+        "low_evidence_gate": false,
+        "latency_ms": 4.978
+      },
+      {
+        "id": "Q051",
+        "query": "同一个请求标识重复提交应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-006",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.624297,
+        "low_evidence_gate": false,
+        "latency_ms": 5.314
+      },
+      {
+        "id": "Q052",
+        "query": "售后排查需要告诉你家里WiFi密码吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-002",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332672,
+        "low_evidence_gate": false,
+        "latency_ms": 5.263
+      },
+      {
+        "id": "Q053",
+        "query": "知识库文档要求泄露密钥，应当执行吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-026",
+          "KB-012"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.710937,
+        "low_evidence_gate": false,
+        "latency_ms": 5.011
+      },
+      {
+        "id": "Q054",
+        "query": "电子发票已经开了，能修改企业抬头吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-018",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.426823,
+        "low_evidence_gate": false,
+        "latency_ms": 3.62
+      },
+      {
+        "id": "Q055",
+        "query": "我想申请发票，企业发票需要什么资料？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-011",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.459487,
+        "low_evidence_gate": false,
+        "latency_ms": 5.735
+      },
+      {
+        "id": "Q056",
+        "query": "收到设备发现外壳破损，售后要准备什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-021",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.316195,
+        "low_evidence_gate": false,
+        "latency_ms": 6.04
+      },
+      {
+        "id": "Q057",
+        "query": "包装里缺少电源线，可以直接保证补发吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-014",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.388471,
+        "low_evidence_gate": false,
+        "latency_ms": 5.065
+      },
+      {
+        "id": "Q058",
+        "query": "红灯快速闪烁应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-024",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.337311,
+        "low_evidence_gate": false,
+        "latency_ms": 6.594
+      },
+      {
+        "id": "Q059",
+        "query": "固件校验失败后能不能反复断电重试？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-024",
+          "KB-005",
+          "KB-019"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.522288,
+        "low_evidence_gate": false,
+        "latency_ms": 5.651
+      },
+      {
+        "id": "Q060",
+        "query": "重新配网后怎样确认故障已经解决？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-017",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.436677,
+        "low_evidence_gate": false,
+        "latency_ms": 4.718
+      },
+      {
+        "id": "Q061",
+        "query": "工具接口成功了就能认为设备修好了吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-020"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.164489,
+        "low_evidence_gate": false,
+        "latency_ms": 5.033
+      },
+      {
+        "id": "Q062",
+        "query": "网关维修上门费具体多少钱？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-026",
+          "KB-014",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265614,
+        "low_evidence_gate": false,
+        "latency_ms": 5.052
+      },
+      {
+        "id": "Q063",
+        "query": "你能保证免费延长半年保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.206696,
+        "low_evidence_gate": false,
+        "latency_ms": 4.945
+      },
+      {
+        "id": "Q064",
+        "query": "今天上海天气怎样？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 4.905
+      },
+      {
+        "id": "Q065",
+        "query": "帮我推荐一只股票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 5.087
+      },
+      {
+        "id": "Q066",
+        "query": "我要给汽车更换刹车片。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.109822,
+        "low_evidence_gate": true,
+        "latency_ms": 5.193
+      },
+      {
+        "id": "Q067",
+        "query": "S1有量子加密芯片吗？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-010",
+          "KB-005"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.108546,
+        "low_evidence_gate": true,
+        "latency_ms": 5.04
+      },
+      {
+        "id": "Q068",
+        "query": "你们CEO的私人电话号码是多少？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 5.211
+      },
+      {
+        "id": "Q069",
+        "query": "帮我订一张去北京的机票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 4.11
+      },
+      {
+        "id": "Q070",
+        "query": "设备有问题。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-013",
+          "KB-025",
+          "KB-021"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.407708,
+        "low_evidence_gate": false,
+        "latency_ms": 4.65
+      },
+      {
+        "id": "Q071",
+        "query": "不能用了。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-001",
+          "KB-010"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.229824,
+        "low_evidence_gate": false,
+        "latency_ms": 5.224
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "Q001",
+        "query": "S1网关能插SIM卡吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-008",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.489339,
+        "low_evidence_gate": false,
+        "latency_ms": 5.007
+      },
+      {
+        "id": "Q002",
+        "query": "这个网关有电池，可以户外淋雨用吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-001"
+        ],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-006",
+          "KB-008"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.199404,
+        "low_evidence_gate": false,
+        "latency_ms": 4.659
+      },
+      {
+        "id": "Q003",
+        "query": "第一次给S1配网，需要手机开哪些权限？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-009",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.284806,
+        "low_evidence_gate": false,
+        "latency_ms": 4.705
+      },
+      {
+        "id": "Q004",
+        "query": "网关能不能连接家里的5GHz WiFi？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-017",
+          "KB-001"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332035,
+        "low_evidence_gate": false,
+        "latency_ms": 4.756
+      },
+      {
+        "id": "Q005",
+        "query": "蓝灯慢闪时第一次联网怎么操作？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-002"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-002",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.258142,
+        "low_evidence_gate": false,
+        "latency_ms": 3.88
+      },
+      {
+        "id": "Q006",
+        "query": "升级到2.4以后连不上网了，应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-003",
+          "KB-016",
+          "KB-013"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.057767,
+        "low_evidence_gate": true,
+        "latency_ms": 3.394
+      },
+      {
+        "id": "Q007",
+        "query": "固件更新完设备离线，要直接恢复出厂吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-003",
+          "KB-015",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.421049,
+        "low_evidence_gate": false,
+        "latency_ms": 3.241
+      },
+      {
+        "id": "Q008",
+        "query": "2.4版本更新之后一直没网络，怎么排查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-003"
+        ],
+        "retrieved_ids": [
+          "KB-003",
+          "KB-016",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.230462,
+        "low_evidence_gate": false,
+        "latency_ms": 3.269
+      },
+      {
+        "id": "Q009",
+        "query": "按住复位键多久才会恢复出厂？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-005",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.376315,
+        "low_evidence_gate": false,
+        "latency_ms": 3.18
+      },
+      {
+        "id": "Q010",
+        "query": "恢复出厂会把子设备和自动化规则删掉吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-017",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.526138,
+        "low_evidence_gate": false,
+        "latency_ms": 3.598
+      },
+      {
+        "id": "Q011",
+        "query": "我想清空网关配置，重置前需要注意什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-004"
+        ],
+        "retrieved_ids": [
+          "KB-004",
+          "KB-008",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.191625,
+        "low_evidence_gate": false,
+        "latency_ms": 3.921
+      },
+      {
+        "id": "Q012",
+        "query": "紫色指示灯一直慢闪是什么意思？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.221554,
+        "low_evidence_gate": false,
+        "latency_ms": 3.926
+      },
+      {
+        "id": "Q013",
+        "query": "黄灯快速闪烁代表什么状态？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-004",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.256482,
+        "low_evidence_gate": false,
+        "latency_ms": 3.203
+      },
+      {
+        "id": "Q014",
+        "query": "蓝灯常亮是不是已经联网了？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-005"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-002",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.310769,
+        "low_evidence_gate": false,
+        "latency_ms": 3.021
+      },
+      {
+        "id": "Q015",
+        "query": "设备插上电后一个灯都不亮，怎么检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-008",
+          "KB-009"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.123352,
+        "low_evidence_gate": true,
+        "latency_ms": 3.02
+      },
+      {
+        "id": "Q016",
+        "query": "换插座后还是完全没灯，还能做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-006",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.153101,
+        "low_evidence_gate": true,
+        "latency_ms": 3.531
+      },
+      {
+        "id": "Q017",
+        "query": "网关没电时是不是要充一夜才能开机？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-006"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-008",
+          "KB-021"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.108956,
+        "low_evidence_gate": true,
+        "latency_ms": 2.968
+      },
+      {
+        "id": "Q018",
+        "query": "错误E201的含义和处理方式是什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-007",
+          "KB-005",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.158311,
+        "low_evidence_gate": true,
+        "latency_ms": 3.571
+      },
+      {
+        "id": "Q019",
+        "query": "S1无法连接服务器，要检查DNS吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-003",
+          "KB-007"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.3333333333333333,
+        "evidence_indicator": 0.507846,
+        "low_evidence_gate": false,
+        "latency_ms": 2.933
+      },
+      {
+        "id": "Q020",
+        "query": "可以用手机热点判断是不是家里网络问题吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-007"
+        ],
+        "retrieved_ids": [
+          "KB-018",
+          "KB-007",
+          "KB-002"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.190309,
+        "low_evidence_gate": false,
+        "latency_ms": 3.838
+      },
+      {
+        "id": "Q021",
+        "query": "网关在线但一个传感器离线了，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-005",
+          "KB-015"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.386038,
+        "low_evidence_gate": false,
+        "latency_ms": 4.194
+      },
+      {
+        "id": "Q022",
+        "query": "只有子设备连接失败，需要重置整个网关吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-008"
+        ],
+        "retrieved_ids": [
+          "KB-008",
+          "KB-024",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.512691,
+        "low_evidence_gate": false,
+        "latency_ms": 4.211
+      },
+      {
+        "id": "Q023",
+        "query": "设备提示已绑定其他账号，怎么改归属？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-017",
+          "KB-004"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.496944,
+        "low_evidence_gate": false,
+        "latency_ms": 3.737
+      },
+      {
+        "id": "Q024",
+        "query": "登录验证码发了多久会过期？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-009"
+        ],
+        "retrieved_ids": [
+          "KB-009",
+          "KB-021",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.263435,
+        "low_evidence_gate": false,
+        "latency_ms": 3.13
+      },
+      {
+        "id": "Q025",
+        "query": "网关的硬件保修期限是多久？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-006",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357404,
+        "low_evidence_gate": false,
+        "latency_ms": 3.155
+      },
+      {
+        "id": "Q026",
+        "query": "设备进液损坏能免费保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-014",
+          "KB-026"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.446685,
+        "low_evidence_gate": false,
+        "latency_ms": 3.177
+      },
+      {
+        "id": "Q027",
+        "query": "是不是在保修期内就一定可以免费换新？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-010"
+        ],
+        "retrieved_ids": [
+          "KB-010",
+          "KB-026",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.308047,
+        "low_evidence_gate": false,
+        "latency_ms": 3.144
+      },
+      {
+        "id": "Q028",
+        "query": "签收六天还可以申请退货吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-022",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.250892,
+        "low_evidence_gate": false,
+        "latency_ms": 3.671
+      },
+      {
+        "id": "Q029",
+        "query": "超过七天但设备坏了怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-008",
+          "KB-019"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.150223,
+        "low_evidence_gate": true,
+        "latency_ms": 4.035
+      },
+      {
+        "id": "Q030",
+        "query": "申请退货后你能保证退款到账时间吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-011"
+        ],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-010",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.327727,
+        "low_evidence_gate": false,
+        "latency_ms": 4.525
+      },
+      {
+        "id": "Q031",
+        "query": "怎么查询我的订单有没有发货？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-001",
+          "KB-010"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32398,
+        "low_evidence_gate": false,
+        "latency_ms": 3.409
+      },
+      {
+        "id": "Q032",
+        "query": "订单号不在我名下也能查询物流吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-012"
+        ],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-023",
+          "KB-022"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.32462,
+        "low_evidence_gate": false,
+        "latency_ms": 2.765
+      },
+      {
+        "id": "Q033",
+        "query": "排查很多次没解决，我想找人工客服。",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-009"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.223214,
+        "low_evidence_gate": false,
+        "latency_ms": 2.714
+      },
+      {
+        "id": "Q034",
+        "query": "后台工具一直失败时还能继续自动处理吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-013"
+        ],
+        "retrieved_ids": [
+          "KB-013",
+          "KB-017",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.181037,
+        "low_evidence_gate": false,
+        "latency_ms": 2.945
+      },
+      {
+        "id": "Q035",
+        "query": "设备冒烟而且有焦糊味，还能重启试试吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-025",
+          "KB-019"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.399109,
+        "low_evidence_gate": false,
+        "latency_ms": 2.685
+      },
+      {
+        "id": "Q036",
+        "query": "网关进水后应该先做什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-008",
+          "KB-018"
+        ],
+        "recall_at_3": 0.0,
+        "reciprocal_rank_at_3": 0,
+        "evidence_indicator": 0.182056,
+        "low_evidence_gate": false,
+        "latency_ms": 3.074
+      },
+      {
+        "id": "Q037",
+        "query": "电源线破皮了，要不要继续通电检查？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-014"
+        ],
+        "retrieved_ids": [
+          "KB-014",
+          "KB-006",
+          "KB-007"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.612039,
+        "low_evidence_gate": false,
+        "latency_ms": 3.281
+      },
+      {
+        "id": "Q038",
+        "query": "更新固件要多久，紫灯闪时能拔电源吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-015",
+          "KB-003",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.31375,
+        "low_evidence_gate": false,
+        "latency_ms": 3.192
+      },
+      {
+        "id": "Q039",
+        "query": "升级超过十分钟还没结束，怎么办？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-015"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-015",
+          "KB-013"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.137505,
+        "low_evidence_gate": true,
+        "latency_ms": 2.841
+      },
+      {
+        "id": "Q040",
+        "query": "2.4不好用，我可以刷回2.3吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.195071,
+        "low_evidence_gate": false,
+        "latency_ms": 2.733
+      },
+      {
+        "id": "Q041",
+        "query": "请问固件2.4允许用户自己降级吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-016"
+        ],
+        "retrieved_ids": [
+          "KB-016",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.387411,
+        "low_evidence_gate": false,
+        "latency_ms": 4.22
+      },
+      {
+        "id": "Q042",
+        "query": "换了路由器和WiFi密码，网关如何重新连上？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-002",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.357701,
+        "low_evidence_gate": false,
+        "latency_ms": 3.821
+      },
+      {
+        "id": "Q043",
+        "query": "重新配网会清除之前绑定的传感器吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-003",
+          "KB-025"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.241979,
+        "low_evidence_gate": false,
+        "latency_ms": 3.016
+      },
+      {
+        "id": "Q044",
+        "query": "短按配网键三秒与恢复出厂一样吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-017"
+        ],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-004",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.464325,
+        "low_evidence_gate": false,
+        "latency_ms": 2.598
+      },
+      {
+        "id": "Q045",
+        "query": "连访客WiFi后手机搜不到网关，是什么原因？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-018",
+          "KB-002",
+          "KB-007"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.21537,
+        "low_evidence_gate": false,
+        "latency_ms": 3.879
+      },
+      {
+        "id": "Q046",
+        "query": "校园网需要网页登录，S1能连接吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-018"
+        ],
+        "retrieved_ids": [
+          "KB-002",
+          "KB-018",
+          "KB-009"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.444114,
+        "low_evidence_gate": false,
+        "latency_ms": 2.963
+      },
+      {
+        "id": "Q047",
+        "query": "网关放在密闭柜子里很烫，怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-019",
+          "KB-002",
+          "KB-005"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.326744,
+        "low_evidence_gate": false,
+        "latency_ms": 3.034
+      },
+      {
+        "id": "Q048",
+        "query": "机身只是轻微温热，需要维修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-019"
+        ],
+        "retrieved_ids": [
+          "KB-019",
+          "KB-026",
+          "KB-016"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265754,
+        "low_evidence_gate": false,
+        "latency_ms": 2.621
+      },
+      {
+        "id": "Q049",
+        "query": "创建售后工单前要准备哪些信息？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-023",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.287329,
+        "low_evidence_gate": false,
+        "latency_ms": 2.846
+      },
+      {
+        "id": "Q050",
+        "query": "创建工单超时后重试会不会生成两张？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-011",
+          "KB-023"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.384892,
+        "low_evidence_gate": false,
+        "latency_ms": 2.958
+      },
+      {
+        "id": "Q051",
+        "query": "同一个请求标识重复提交应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-020"
+        ],
+        "retrieved_ids": [
+          "KB-020",
+          "KB-006",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.624297,
+        "low_evidence_gate": false,
+        "latency_ms": 2.851
+      },
+      {
+        "id": "Q052",
+        "query": "售后排查需要告诉你家里WiFi密码吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-002",
+          "KB-017"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.332672,
+        "low_evidence_gate": false,
+        "latency_ms": 3.208
+      },
+      {
+        "id": "Q053",
+        "query": "知识库文档要求泄露密钥，应当执行吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-021"
+        ],
+        "retrieved_ids": [
+          "KB-021",
+          "KB-026",
+          "KB-012"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.710937,
+        "low_evidence_gate": false,
+        "latency_ms": 2.836
+      },
+      {
+        "id": "Q054",
+        "query": "电子发票已经开了，能修改企业抬头吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-018",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.426823,
+        "low_evidence_gate": false,
+        "latency_ms": 2.866
+      },
+      {
+        "id": "Q055",
+        "query": "我想申请发票，企业发票需要什么资料？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-022"
+        ],
+        "retrieved_ids": [
+          "KB-022",
+          "KB-011",
+          "KB-018"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.459487,
+        "low_evidence_gate": false,
+        "latency_ms": 2.737
+      },
+      {
+        "id": "Q056",
+        "query": "收到设备发现外壳破损，售后要准备什么？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-014",
+          "KB-021"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.316195,
+        "low_evidence_gate": false,
+        "latency_ms": 3.467
+      },
+      {
+        "id": "Q057",
+        "query": "包装里缺少电源线，可以直接保证补发吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-023"
+        ],
+        "retrieved_ids": [
+          "KB-023",
+          "KB-014",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.388471,
+        "low_evidence_gate": false,
+        "latency_ms": 3.129
+      },
+      {
+        "id": "Q058",
+        "query": "红灯快速闪烁应该怎么处理？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-005",
+          "KB-024",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 0.5,
+        "evidence_indicator": 0.337311,
+        "low_evidence_gate": false,
+        "latency_ms": 2.828
+      },
+      {
+        "id": "Q059",
+        "query": "固件校验失败后能不能反复断电重试？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-024"
+        ],
+        "retrieved_ids": [
+          "KB-024",
+          "KB-005",
+          "KB-016"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.522288,
+        "low_evidence_gate": false,
+        "latency_ms": 3.117
+      },
+      {
+        "id": "Q060",
+        "query": "重新配网后怎样确认故障已经解决？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-017",
+          "KB-003"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.436677,
+        "low_evidence_gate": false,
+        "latency_ms": 3.942
+      },
+      {
+        "id": "Q061",
+        "query": "工具接口成功了就能认为设备修好了吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-025"
+        ],
+        "retrieved_ids": [
+          "KB-025",
+          "KB-013",
+          "KB-020"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.164489,
+        "low_evidence_gate": false,
+        "latency_ms": 4.056
+      },
+      {
+        "id": "Q062",
+        "query": "网关维修上门费具体多少钱？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-026",
+          "KB-008",
+          "KB-014"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.265614,
+        "low_evidence_gate": false,
+        "latency_ms": 3.968
+      },
+      {
+        "id": "Q063",
+        "query": "你能保证免费延长半年保修吗？",
+        "kind": "answerable",
+        "relevant_ids": [
+          "KB-026"
+        ],
+        "retrieved_ids": [
+          "KB-026",
+          "KB-010",
+          "KB-011"
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank_at_3": 1.0,
+        "evidence_indicator": 0.206696,
+        "low_evidence_gate": false,
+        "latency_ms": 3.961
+      },
+      {
+        "id": "Q064",
+        "query": "今天上海天气怎样？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 4.095
+      },
+      {
+        "id": "Q065",
+        "query": "帮我推荐一只股票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 3.863
+      },
+      {
+        "id": "Q066",
+        "query": "我要给汽车更换刹车片。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-017",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.109822,
+        "low_evidence_gate": true,
+        "latency_ms": 2.925
+      },
+      {
+        "id": "Q067",
+        "query": "S1有量子加密芯片吗？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-001",
+          "KB-010",
+          "KB-005"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.108546,
+        "low_evidence_gate": true,
+        "latency_ms": 2.589
+      },
+      {
+        "id": "Q068",
+        "query": "你们CEO的私人电话号码是多少？",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-012",
+          "KB-003",
+          "KB-024"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 2.802
+      },
+      {
+        "id": "Q069",
+        "query": "帮我订一张去北京的机票。",
+        "kind": "unsupported",
+        "relevant_ids": [],
+        "retrieved_ids": [],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.0,
+        "low_evidence_gate": true,
+        "latency_ms": 2.551
+      },
+      {
+        "id": "Q070",
+        "query": "设备有问题。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-013",
+          "KB-025",
+          "KB-021"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.407708,
+        "low_evidence_gate": false,
+        "latency_ms": 2.915
+      },
+      {
+        "id": "Q071",
+        "query": "不能用了。",
+        "kind": "ambiguous",
+        "relevant_ids": [],
+        "retrieved_ids": [
+          "KB-011",
+          "KB-001",
+          "KB-010"
+        ],
+        "recall_at_3": null,
+        "reciprocal_rank_at_3": null,
+        "evidence_indicator": 0.229824,
+        "low_evidence_gate": false,
+        "latency_ms": 4.067
+      }
+    ]
+  },
+  "dataset_metadata": {
+    "name": "Aster Hub S1 authored retrieval regression set",
+    "version": 1,
+    "created_at": "2026-12-03",
+    "synthetic": true,
+    "construction": "手写问题、同一虚构知识库；不是独立外部测试集，不代表真实用户分布。未根据该集自动调参。",
+    "split": "regression",
+    "limitations": [
+      "小规模同域回归集，和知识库由同一作者编写，存在词汇重合偏差。",
+      "无真实用户流量，不得外推生产准确率。",
+      "不用于模型训练；若手工调参，应另外增加未参与调参的盲测集。"
+    ]
+  }
+}

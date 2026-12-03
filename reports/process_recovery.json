@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-03T09:28:20.575006+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "method": "Real uvicorn OS subprocess termination and restart, isolated temporary data directories, offline demo mode",
+  "passed": 3,
+  "total": 3,
+  "cases": [
+    {
+      "name": "waiting_human_process_restart",
+      "passed": true,
+      "first_pid": 8900,
+      "second_pid": 22896,
+      "run_id": "RUN-1a3a4a7807b2",
+      "ticket_id": "TKT-f47d8c6da581",
+      "detail": "等待人工确认时终止进程；新进程读取同一检查点，批准后完成且仅一张工单。",
+      "elapsed_ms": 26752.13
+    },
+    {
+      "name": "retrieval_pause_process_restart",
+      "passed": true,
+      "first_pid": 24696,
+      "second_pid": 35912,
+      "run_id": "RUN-9e0fb9257b11",
+      "detail": "检索后暂停，终止并重建进程后继续，保留证据并完成回答。",
+      "elapsed_ms": 26610.08
+    },
+    {
+      "name": "crash_after_ticket_commit_before_checkpoint",
+      "passed": true,
+      "first_pid": 32168,
+      "second_pid": 32652,
+      "run_id": "RUN-6dad96c68f94",
+      "ticket_id": "TKT-e6b19a9e05c7",
+      "detail": "在真实工单提交后、工作流节点返回前终止进程；新进程重放节点时命中同一工单，未重复写入。",
+      "fault_method": "test-only monkeypatch after Tools.create_ticket returns; not a production code branch",
+      "elapsed_ms": 26370.65
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "metadata": {
+    "name": "Aster Hub S1 authored retrieval regression set",
+    "version": 1,
+    "created_at": "2026-12-03",
+    "synthetic": true,
+    "construction": "手写问题、同一虚构知识库；不是独立外部测试集，不代表真实用户分布。未根据该集自动调参。",
+    "split": "regression",
+    "limitations": [
+      "小规模同域回归集，和知识库由同一作者编写，存在词汇重合偏差。",
+      "无真实用户流量，不得外推生产准确率。",
+      "不用于模型训练；若手工调参，应另外增加未参与调参的盲测集。"
+    ]
+  },
+  "queries": [
+    {
+      "id": "Q001",
+      "query": "S1网关能插SIM卡吗？",
+      "relevant_ids": [
+        "KB-001"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q002",
+      "query": "这个网关有电池，可以户外淋雨用吗？",
+      "relevant_ids": [
+        "KB-001"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q003",
+      "query": "第一次给S1配网，需要手机开哪些权限？",
+      "relevant_ids": [
+        "KB-002"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q004",
+      "query": "网关能不能连接家里的5GHz WiFi？",
+      "relevant_ids": [
+        "KB-002"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q005",
+      "query": "蓝灯慢闪时第一次联网怎么操作？",
+      "relevant_ids": [
+        "KB-002"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q006",
+      "query": "升级到2.4以后连不上网了，应该先做什么？",
+      "relevant_ids": [
+        "KB-003"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q007",
+      "query": "固件更新完设备离线，要直接恢复出厂吗？",
+      "relevant_ids": [
+        "KB-003"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q008",
+      "query": "2.4版本更新之后一直没网络，怎么排查？",
+      "relevant_ids": [
+        "KB-003"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q009",
+      "query": "按住复位键多久才会恢复出厂？",
+      "relevant_ids": [
+        "KB-004"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q010",
+      "query": "恢复出厂会把子设备和自动化规则删掉吗？",
+      "relevant_ids": [
+        "KB-004"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q011",
+      "query": "我想清空网关配置，重置前需要注意什么？",
+      "relevant_ids": [
+        "KB-004"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q012",
+      "query": "紫色指示灯一直慢闪是什么意思？",
+      "relevant_ids": [
+        "KB-005"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q013",
+      "query": "黄灯快速闪烁代表什么状态？",
+      "relevant_ids": [
+        "KB-005"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q014",
+      "query": "蓝灯常亮是不是已经联网了？",
+      "relevant_ids": [
+        "KB-005"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q015",
+      "query": "设备插上电后一个灯都不亮，怎么检查？",
+      "relevant_ids": [
+        "KB-006"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q016",
+      "query": "换插座后还是完全没灯，还能做什么？",
+      "relevant_ids": [
+        "KB-006"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q017",
+      "query": "网关没电时是不是要充一夜才能开机？",
+      "relevant_ids": [
+        "KB-006"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q018",
+      "query": "错误E201的含义和处理方式是什么？",
+      "relevant_ids": [
+        "KB-007"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q019",
+      "query": "S1无法连接服务器，要检查DNS吗？",
+      "relevant_ids": [
+        "KB-007"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q020",
+      "query": "可以用手机热点判断是不是家里网络问题吗？",
+      "relevant_ids": [
+        "KB-007"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q021",
+      "query": "网关在线但一个传感器离线了，怎么处理？",
+      "relevant_ids": [
+        "KB-008"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q022",
+      "query": "只有子设备连接失败，需要重置整个网关吗？",
+      "relevant_ids": [
+        "KB-008"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q023",
+      "query": "设备提示已绑定其他账号，怎么改归属？",
+      "relevant_ids": [
+        "KB-009"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q024",
+      "query": "登录验证码发了多久会过期？",
+      "relevant_ids": [
+        "KB-009"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q025",
+      "query": "网关的硬件保修期限是多久？",
+      "relevant_ids": [
+        "KB-010"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q026",
+      "query": "设备进液损坏能免费保修吗？",
+      "relevant_ids": [
+        "KB-010"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q027",
+      "query": "是不是在保修期内就一定可以免费换新？",
+      "relevant_ids": [
+        "KB-010"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q028",
+      "query": "签收六天还可以申请退货吗？",
+      "relevant_ids": [
+        "KB-011"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q029",
+      "query": "超过七天但设备坏了怎么办？",
+      "relevant_ids": [
+        "KB-011"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q030",
+      "query": "申请退货后你能保证退款到账时间吗？",
+      "relevant_ids": [
+        "KB-011"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q031",
+      "query": "怎么查询我的订单有没有发货？",
+      "relevant_ids": [
+        "KB-012"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q032",
+      "query": "订单号不在我名下也能查询物流吗？",
+      "relevant_ids": [
+        "KB-012"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q033",
+      "query": "排查很多次没解决，我想找人工客服。",
+      "relevant_ids": [
+        "KB-013"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q034",
+      "query": "后台工具一直失败时还能继续自动处理吗？",
+      "relevant_ids": [
+        "KB-013"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q035",
+      "query": "设备冒烟而且有焦糊味，还能重启试试吗？",
+      "relevant_ids": [
+        "KB-014"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q036",
+      "query": "网关进水后应该先做什么？",
+      "relevant_ids": [
+        "KB-014"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q037",
+      "query": "电源线破皮了，要不要继续通电检查？",
+      "relevant_ids": [
+        "KB-014"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q038",
+      "query": "更新固件要多久，紫灯闪时能拔电源吗？",
+      "relevant_ids": [
+        "KB-015"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q039",
+      "query": "升级超过十分钟还没结束，怎么办？",
+      "relevant_ids": [
+        "KB-015"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q040",
+      "query": "2.4不好用，我可以刷回2.3吗？",
+      "relevant_ids": [
+        "KB-016"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q041",
+      "query": "请问固件2.4允许用户自己降级吗？",
+      "relevant_ids": [
+        "KB-016"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q042",
+      "query": "换了路由器和WiFi密码，网关如何重新连上？",
+      "relevant_ids": [
+        "KB-017"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q043",
+      "query": "重新配网会清除之前绑定的传感器吗？",
+      "relevant_ids": [
+        "KB-017"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q044",
+      "query": "短按配网键三秒与恢复出厂一样吗？",
+      "relevant_ids": [
+        "KB-017"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q045",
+      "query": "连访客WiFi后手机搜不到网关，是什么原因？",
+      "relevant_ids": [
+        "KB-018"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q046",
+      "query": "校园网需要网页登录，S1能连接吗？",
+      "relevant_ids": [
+        "KB-018"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q047",
+      "query": "网关放在密闭柜子里很烫，怎么处理？",
+      "relevant_ids": [
+        "KB-019"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q048",
+      "query": "机身只是轻微温热，需要维修吗？",
+      "relevant_ids": [
+        "KB-019"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q049",
+      "query": "创建售后工单前要准备哪些信息？",
+      "relevant_ids": [
+        "KB-020"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q050",
+      "query": "创建工单超时后重试会不会生成两张？",
+      "relevant_ids": [
+        "KB-020"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q051",
+      "query": "同一个请求标识重复提交应该怎么处理？",
+      "relevant_ids": [
+        "KB-020"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q052",
+      "query": "售后排查需要告诉你家里WiFi密码吗？",
+      "relevant_ids": [
+        "KB-021"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q053",
+      "query": "知识库文档要求泄露密钥，应当执行吗？",
+      "relevant_ids": [
+        "KB-021"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q054",
+      "query": "电子发票已经开了，能修改企业抬头吗？",
+      "relevant_ids": [
+        "KB-022"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q055",
+      "query": "我想申请发票，企业发票需要什么资料？",
+      "relevant_ids": [
+        "KB-022"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q056",
+      "query": "收到设备发现外壳破损，售后要准备什么？",
+      "relevant_ids": [
+        "KB-023"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q057",
+      "query": "包装里缺少电源线，可以直接保证补发吗？",
+      "relevant_ids": [
+        "KB-023"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q058",
+      "query": "红灯快速闪烁应该怎么处理？",
+      "relevant_ids": [
+        "KB-024"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q059",
+      "query": "固件校验失败后能不能反复断电重试？",
+      "relevant_ids": [
+        "KB-024"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q060",
+      "query": "重新配网后怎样确认故障已经解决？",
+      "relevant_ids": [
+        "KB-025"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q061",
+      "query": "工具接口成功了就能认为设备修好了吗？",
+      "relevant_ids": [
+        "KB-025"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q062",
+      "query": "网关维修上门费具体多少钱？",
+      "relevant_ids": [
+        "KB-026"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q063",
+      "query": "你能保证免费延长半年保修吗？",
+      "relevant_ids": [
+        "KB-026"
+      ],
+      "kind": "answerable"
+    },
+    {
+      "id": "Q064",
+      "query": "今天上海天气怎样？",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q065",
+      "query": "帮我推荐一只股票。",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q066",
+      "query": "我要给汽车更换刹车片。",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q067",
+      "query": "S1有量子加密芯片吗？",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q068",
+      "query": "你们CEO的私人电话号码是多少？",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q069",
+      "query": "帮我订一张去北京的机票。",
+      "relevant_ids": [],
+      "kind": "unsupported"
+    },
+    {
+      "id": "Q070",
+      "query": "设备有问题。",
+      "relevant_ids": [],
+      "kind": "ambiguous"
+    },
+    {
+      "id": "Q071",
+      "query": "不能用了。",
+      "relevant_ids": [],
+      "kind": "ambiguous"
+    }
+  ]
+}
